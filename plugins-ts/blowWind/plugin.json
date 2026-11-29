@@ -1,5 +1,6 @@
 {
   "name" : "Blow wind",
   "description" : "Blows winds in your dms! Send a message then this plugin will auto delete/edit it for you!",
-  "author" : "Mally"
+  "author" : "Mally",
+  "preview": "blowWind.gif"
 }
