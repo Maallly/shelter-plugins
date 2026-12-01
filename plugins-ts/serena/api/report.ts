@@ -6,7 +6,7 @@ const {
 } = shelter;
 
 export type ReportReason =
-  "nsfw" | "harassment" | "hate" | "spam" | "impersonation" | "other";
+  "nsfw" | "harassment" | "hate" | "impersonation" | "other";
 
 export async function reportWidget(
   userId: string,

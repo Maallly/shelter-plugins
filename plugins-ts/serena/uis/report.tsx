@@ -9,7 +9,6 @@ const REASONS: [ReportReason, string][] = [
   ["nsfw", "NSFW / sexual content"],
   ["harassment", "Harassment or bullying"],
   ["hate", "Hate speech"],
-  ["spam", "Spam or scam"],
   ["impersonation", "Impersonation"],
   ["other", "Something else"],
 ];
