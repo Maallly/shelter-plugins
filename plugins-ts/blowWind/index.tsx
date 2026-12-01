@@ -88,41 +88,44 @@ export function onLoad() {
       return res;
     }),
 
-    observeDom('[class*="channelTextArea"] [class*="buttons_"]', (node) => {
-      if (node.classList.contains(MODFIED_CLASS)) return;
-      node.classList.add(MODFIED_CLASS);
+    observeDom(
+      '[class*="channelTextArea"]:not([class*="channelTextAreaDisabled_"]):not([class*="inlineContainer_"]) [class*="buttons_"]',
+      (node) => {
+        if (node.classList.contains(MODFIED_CLASS)) return;
+        node.classList.add(MODFIED_CLASS);
 
-      const [enabled, setEnabled] = createSignal(!!store.enabled);
+        const [enabled, setEnabled] = createSignal(!!store.enabled);
 
-      const toggleEnabled = () => {
-        store.enabled = !enabled();
-        setEnabled(!enabled());
-      };
+        const toggleEnabled = () => {
+          store.enabled = !enabled();
+          setEnabled(!enabled());
+        };
 
-      const windButton = (
-        <div
-          role="button"
-          tabIndex={0}
-          style={{
-            display: "flex",
-            "align-items": "center",
-            padding: "0 6px",
-            cursor: "pointer",
-            color: "#fff",
-            opacity: enabled() ? 1 : 0.4,
-          }}
-          onClick={toggleEnabled}
-          oncontextmenu={openSettings}
-          innerHTML={windIcon}
-        />
-      ) as HTMLElement;
+        const windButton = (
+          <div
+            role="button"
+            tabIndex={0}
+            style={{
+              display: "flex",
+              "align-items": "center",
+              padding: "0 6px",
+              cursor: "pointer",
+              color: "#fff",
+              opacity: enabled() ? 1 : 0.4,
+            }}
+            onClick={toggleEnabled}
+            oncontextmenu={openSettings}
+            innerHTML={windIcon}
+          />
+        ) as HTMLElement;
 
-      tooltip(windButton, () =>
-        enabled() ? "Blow wind: on" : "Blow wind: off",
-      );
+        tooltip(windButton, () =>
+          enabled() ? "Blow wind: on" : "Blow wind: off",
+        );
 
-      node.prepend(windButton);
-    }),
+        node.prepend(windButton);
+      },
+    ),
   );
 }
 
