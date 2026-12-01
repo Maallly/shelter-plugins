@@ -3,6 +3,7 @@
     "@uwu/lune": "^1.6.2",
     "@uwu/shelter-defs": "^1.4.1",
     "esbuild": "^0.28.2",
+    "quick-lru": "8.0.0",
     "solid-js": "1.6.16",
     "typescript": "^6.0.3"
   },
