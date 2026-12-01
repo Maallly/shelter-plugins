@@ -1,3 +1,4 @@
+import { confirmRules } from "../uis/rules";
 import { apiUrl, CLIENT_ID, isAuthorized, request, toast } from "./client";
 
 const {
@@ -58,7 +59,7 @@ async function exchange(callback: URL): Promise<string> {
 export async function authorize(): Promise<boolean> {
   const redirectUri = `${apiUrl()}/auth/callback`;
   const { host } = new URL(redirectUri);
-  if (!(await confirm(host))) return false;
+  if (!(await confirmRules()) || !(await confirm(host))) return false;
 
   try {
     const callback = await requestCode(redirectUri).catch(step("Requesting Discord authorization"));
